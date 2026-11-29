@@ -1,4 +1,4 @@
-name: CI
+name: Belajar CI
 
 on:
   push:
@@ -6,20 +6,23 @@ on:
   pull_request:
     branches: [main]
 
-permissions:
-  contents: read
-
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out code
         uses: actions/checkout@v4
 
-      - name: Set up Bun
+      - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: 1.4.x
 
-      - name: Run tests
-        run: bun test --coverage
+      - name: Install dependencies bun
+        run: bun install
+
+      - name: Jalankan testing menggunakan bun
+        run: bun test 
+
+      - name: build project
+        run: bun run build
