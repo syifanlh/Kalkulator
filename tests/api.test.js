@@ -1,5 +1,7 @@
 import { describe, expect, test, beforeAll, afterAll } from "bun:test";
 import { createServer } from "../server.js";
+import { GET as vercelInit } from "../api/init.js";
+import { POST as vercelEstimate } from "../api/estimate-appliances.js";
 
 let server;
 let baseUrl;
@@ -14,12 +16,28 @@ afterAll(() => {
 });
 
 describe("Integration Test - API Endpoints", () => {
-  test("GET /api/server/api/init handles the Vercel rewrite path", async () => {
-    const response = await fetch(`${baseUrl}/api/server/api/init`);
+  test("Vercel GET /api/init returns initialization data", async () => {
+    const response = await vercelInit();
     const json = await response.json();
 
     expect(response.status).toBe(200);
     expect(json.tariffs).toBeDefined();
+  });
+
+  test("Vercel POST /api/estimate-appliances returns a calculation", async () => {
+    const request = new Request("https://example.test/api/estimate-appliances", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        tariffKey: "R1_1300",
+        appliances: [{ name: "PC", watt: 450, hoursPerDay: 4, qty: 1, daysPerMonth: 30 }],
+      }),
+    });
+    const response = await vercelEstimate(request);
+    const json = await response.json();
+
+    expect(response.status).toBe(200);
+    expect(json.data.summary.kwh).toBe(54);
   });
 
   test("POST /api/estimate-appliances mengembalikan status 200 dan breakdown valid", async () => {

@@ -3,11 +3,5 @@
   "framework": null,
   "buildCommand": "bun run build",
   "outputDirectory": "public",
-  "bunVersion": "1.4.x",
-  "rewrites": [
-    {
-      "source": "/api/:path*",
-      "destination": "/api/server/api/:path*"
-    }
-  ]
+  "bunVersion": "1.4.x"
 }
