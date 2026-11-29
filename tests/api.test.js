@@ -14,6 +14,14 @@ afterAll(() => {
 });
 
 describe("Integration Test - API Endpoints", () => {
+  test("GET /api/server/api/init handles the Vercel rewrite path", async () => {
+    const response = await fetch(`${baseUrl}/api/server/api/init`);
+    const json = await response.json();
+
+    expect(response.status).toBe(200);
+    expect(json.tariffs).toBeDefined();
+  });
+
   test("POST /api/estimate-appliances mengembalikan status 200 dan breakdown valid", async () => {
     const response = await fetch(`${baseUrl}/api/estimate-appliances`, {
       method: "POST",
